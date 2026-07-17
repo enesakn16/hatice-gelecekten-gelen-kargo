@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="2034 yılından Hatice'ye gönderilmiş küçük bir gelecek paketi.">
+  <title>Gelecekten Hatice'ye — Enes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+
+    <header class="hud">
+      <div class="signal"><span class="signal-dot"></span><span id="signalText">GELECEK BAĞLANTISI BEKLENİYOR</span></div>
+      <div class="progress" aria-label="İlerleme"><i id="progressBar"></i></div>
+      <button class="sound-toggle" id="soundToggle" type="button" aria-label="Ses efektlerini kapat">◉</button>
+    </header>
+
+    <section class="scene active" data-scene="0">
+      <div class="panel portal-panel">
+        <div class="year-orbit" aria-hidden="true"><span>2027</span><b>→</b><span>2034</span></div>
+        <p class="kicker">ÖZEL ZAMAN HATTI / SADECE HATİCE İÇİN</p>
+        <h1>Hatice, geleceğe<br><em>bağlanmaya hazır mısın?</em></h1>
+        <p class="intro-copy">Bu paket, hayatını birlikte kuracağın adam tarafından gelecekteki evinizden gönderildi. İçindekiler henüz yaşanmadı; ama Enes’in kafasında çoktan gerçek oldular.</p>
+        <div class="terminal" id="terminal" aria-live="polite">
+          <span>Alıcı doğrulanıyor...</span>
+        </div>
+        <button class="primary" id="connectBtn" type="button">Geleceğe bağlan ✦</button>
+        <small>Bağlantı sırasında kalbinin hızlanması normaldir.</small>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="1">
+      <div class="panel">
+        <p class="kicker">KAYIT 01 · İLK BÜYÜK ADIM</p>
+        <h2>Ailemle tanıştığın gün</h2>
+        <p class="subtitle">Kapı açılıyor. Enes sakin görünmeye çalışıyor. Sistem bunun pek başarılı olmadığını kaydetti.</p>
+        <div class="family-door">
+          <div class="door" id="familyDoor">
+            <span class="door-number">BİZİM EV</span>
+            <span class="door-handle"></span>
+          </div>
+          <div class="family-stage" id="familyStage" aria-hidden="true">
+            <div class="person enes"><i></i><b>Enes</b></div>
+            <div class="person hatice"><i></i><b>Hatice</b></div>
+            <div class="person parent"><i></i><b>Aile</b></div>
+            <div class="speech">“Hoş geldin kızım.”</div>
+          </div>
+        </div>
+        <div class="micro-note">Arşiv notu: Hatice’nin gülüşü, ortamın bütün resmiyetini yaklaşık 14 saniyede yok etti.</div>
+        <button class="primary next" type="button">Kapıyı aç ve içeri gir</button>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="2">
+      <div class="panel wedding-panel">
+        <p class="kicker">KAYIT 02 · RESMÎ OLARAK BİZ</p>
+        <h2>Düğün simülasyonu</h2>
+        <p class="subtitle">Gerçek düğün henüz arşivlenmedi. Sistem, eldeki yüksek aşk verisiyle tatlı bir ön gösterim hazırladı.</p>
+        <div class="wedding-stage">
+          <div class="garland" aria-hidden="true">✦ ♥ ✦ ♥ ✦</div>
+          <div class="couple">
+            <div class="stick bride"><span class="head"></span><span class="body"></span><span class="arms"></span><span class="legs"></span><b>Hatice</b></div>
+            <div class="heart-link">♥</div>
+            <div class="stick groom"><span class="head"></span><span class="body"></span><span class="arms"></span><span class="legs"></span><b>Enes</b></div>
+          </div>
+          <div class="rings"><span>◯</span><span>◯</span></div>
+          <div class="confetti" id="confetti"></div>
+        </div>
+        <blockquote>“İyi günde, kötü günde, Hatice’nin bıdı bıdısının bütün sezonlarında…”</blockquote>
+        <button class="primary next wedding-next" type="button">Evet deyip konfeti patlat</button>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="3">
+      <div class="panel">
+        <p class="kicker">KAYIT 03 · ANAHTAR TESLİMİ</p>
+        <h2>Gelecekteki evimiz</h2>
+        <p class="subtitle">Tapuda iki isim, evin içinde tek taraf: biz.</p>
+        <div class="deed-wrap">
+          <article class="deed">
+            <span class="seal">E + H</span>
+            <p>T.C. HAYAL TAPU MÜDÜRLÜĞÜ</p>
+            <h3>MÜLKİYET BELGESİ</h3>
+            <dl>
+              <div><dt>Malikler</dt><dd>Enes &amp; Hatice</dd></div>
+              <div><dt>Adres</dt><dd>Birbirimizin yanı, Mutluluk Mah.</dd></div>
+              <div><dt>Kullanım süresi</dt><dd>Ömür boyu + uzatma</dd></div>
+            </dl>
+            <small>Bu belge sevgiyle mühürlenmiştir; iptali mümkün değildir.</small>
+          </article>
+          <button class="key" id="keyBtn" type="button" aria-label="Anahtarı al"><span>◉</span><i></i><b>ANAHTARI AL</b></button>
+        </div>
+        <div class="micro-note">Ev kuralı No. 1: Tartışma çıkarsa önce sarılın. Kimin haklı olduğu zaten çoğunlukla Hatice tarafından açıklanacaktır.</div>
+        <button class="primary next" type="button">Evin odalarını gez</button>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="4">
+      <div class="panel house-panel">
+        <p class="kicker">KAYIT 04 · EV PLANI</p>
+        <h2>Her odada başka bir gelecek</h2>
+        <p class="subtitle">Odalara dokun. Bu ev duvarlardan değil, birlikte kuracağımız hayattan oluşuyor.</p>
+        <div class="floorplan">
+          <button class="room living" data-room="living" type="button"><span>🛋️</span><b>Salon</b><small>Ailece film, gereksiz tartışma, bol kahkaha</small></button>
+          <button class="room study" data-room="study" type="button"><span>📚</span><b>Çalışma Odası</b><small>Hatice’nin tıp karargâhı</small></button>
+          <button class="room kitchen" data-room="kitchen" type="button"><span>☕</span><b>Mutfak</b><small>Enes’in kahve destek birimi</small></button>
+          <button class="room nursery" data-room="nursery" type="button"><span>🧸</span><b>Bebiş Odası</b><small>Minik sarışınların üs bölgesi</small></button>
+          <button class="room bedroom" data-room="bedroom" type="button"><span>🌙</span><b>Bizim Oda</b><small>Dünyayı dışarıda bırakma alanı</small></button>
+        </div>
+        <div class="room-message" id="roomMessage">Bir odaya dokununca gelecekten küçük bir kayıt açılacak.</div>
+        <button class="primary next" type="button" disabled id="houseNext">Evin tamamını gördüm</button>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="5">
+      <div class="panel timeline-panel">
+        <p class="kicker">KAYIT 05 · EMEK VERDİĞİMİZ YILLAR</p>
+        <h2>Sen ders çalışırken, ben işe giderken</h2>
+        <p class="subtitle">Aynı evde, farklı masalarda, aynı gelecek için uğraşıyoruz.</p>
+        <div class="day-cycle">
+          <div class="sun-moon">☀️</div>
+          <div class="timeline-card work-card"><span>07:45</span><b>Enes işe gidiyor</b><p>Çıkmadan önce kahveni hazırlayıp “çalış doktor hanım” diye hava atıyor.</p></div>
+          <div class="timeline-card study-card"><span>10:30</span><b>Hatice ders başında</b><p>Kitaplar açık, fosforlu kalemler hazır. Zor sorular Hatice’yi görünce kendini kolaylaştırıyor.</p></div>
+          <div class="timeline-card home-card"><span>20:20</span><b>Evde yeniden buluşma</b><p>Günün yorgunluğu kapıda kalıyor. Enes’in sıkıcı günü, Hatice’nin gülüşüyle resmen iptal.</p></div>
+        </div>
+        <div class="promise-strip">Her yoğun günün sonunda: aynı masa, aynı ev, aynı taraf.</div>
+        <button class="primary next" type="button">Sonuç belgesini aç</button>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="6">
+      <div class="panel acceptance-panel">
+        <p class="kicker">KAYIT 06 · BEKLENEN SONUÇ</p>
+        <h2>Tıp kabul belgesi</h2>
+        <article class="acceptance-letter" id="acceptanceLetter">
+          <div class="university-mark">✚</div>
+          <p class="official">GELECEK ÜNİVERSİTESİ · TIP FAKÜLTESİ</p>
+          <h3>Sayın Hatice,</h3>
+          <p>Azminiz, zekânız ve “ben bunu yaparım” diye hayata bakışınız değerlendirilmiş; Tıp Fakültesine kabulünüz oy birliğiyle onaylanmıştır.</p>
+          <div class="result"><span>SONUÇ</span><b>KAZANDIN DOKTOR HANIM</b></div>
+          <p class="signed">Gururla imzalayan: Enes<br><small>Bir numaralı destekçi ve gereksiz gururlanma müdürü</small></p>
+        </article>
+        <div class="stamp" id="stamp">KABUL EDİLDİ</div>
+        <button class="primary next accept-btn" type="button">Belgeyi mühürle</button>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="7">
+      <div class="panel baby-panel">
+        <p class="kicker">KAYIT 07 · GENETİK TAHMİN MERKEZİ</p>
+        <h2>Bebiş tahmin cihazı</h2>
+        <p class="subtitle">İki sarışın, iki yeşil göz. Sistem sonuçtan aşırı emin ve biraz da heyecanlı.</p>
+        <div class="gene-machine">
+          <div class="parents-data"><span>👱🏻‍♂️<b>Enes</b><small>Sarı saç · Yeşil göz</small></span><i>+</i><span>👱🏻‍♀️<b>Hatice</b><small>Sarı saç · Yeşil göz</small></span></div>
+          <div class="scanner"><i id="scanLine"></i><span id="babyResult">TARAMA BEKLİYOR</span></div>
+          <div class="baby-cards" id="babyCards">
+            <article><div>👶🏻</div><b>Mini İnsan #1</b><small>Sarı saç ihtimali: Çok yüksek<br>Yeşil göz ihtimali: Aile geleneği<br>Huy: Annesine çekerse sistem güvende</small></article>
+            <article><div>👶🏻</div><b>Mini İnsan #2</b><small>Gülüş: Hatice’den<br>Koruma modu: Enes’ten<br>Bıdı bıdı kapasitesi: Ölçülemiyor</small></article>
+          </div>
+        </div>
+        <button class="primary" id="scanBtn" type="button">Bebişleri tahmin et</button>
+        <button class="secondary next" id="babyNext" type="button" disabled>Aile albümünü aç</button>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="8">
+      <div class="panel album-panel">
+        <p class="kicker">KAYIT 08 · AİLE ARŞİVİ</p>
+        <h2>Henüz çekilmemiş aile albümü</h2>
+        <p class="subtitle">Fotoğraflar şimdilik ikonlardan oluşuyor. İçlerindeki mutluluk kısmı gerçeğe çok yakın.</p>
+        <div class="album">
+          <article class="photo"><div class="photo-art family-meet">🚪 👱🏻‍♂️ 👱🏻‍♀️ ☕</div><b>İlk aile kahvesi</b><small>Hatice heyecanlı, Enes daha heyecanlı ama belli etmiyor.</small></article>
+          <article class="photo"><div class="photo-art wedding-photo">👰🏻‍♀️ ♥ 🤵🏻</div><b>Biz olduk</b><small>Kalabalık dağıldı, bizim hikâyemiz asıl şimdi başladı.</small></article>
+          <article class="photo"><div class="photo-art doctor-photo">👩🏻‍⚕️ 🎓 👨🏼‍💼</div><b>Doktor Hanım’ın günü</b><small>Enes’in gurur seviyesi güvenli sınırların üzerine çıktı.</small></article>
+          <article class="photo"><div class="photo-art home-photo">👨‍👩‍👧‍👦 🏡</div><b>Evde sıradan bir pazar</b><small>En sıradan günümüz bile eskiden kurduğumuz hayal.</small></article>
+        </div>
+        <button class="primary next" type="button">Gelecekten gelen çiçeği al</button>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="9">
+      <div class="panel flower-panel">
+        <p class="kicker">KAYIT 09 · TESLİMATTA EZİLMEYEN ÇİÇEK</p>
+        <h2>Bu çiçek senin için</h2>
+        <div class="digital-flower" id="digitalFlower" aria-label="Dijital çiçek">
+          <div class="petals"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+          <div class="stem"><i></i><i></i></div>
+        </div>
+        <blockquote class="flower-note">“Sana senden daha güzel bir çiçek bulamadım. Gerçek bir çiçek göndermeye kıyamadım; seni görünce solacaklarını biliyordum. Dünyanın en güzel çiçeği bile seni görünce utancından solar kadınım. Kendini güzel sanan bu çiçekler, gerçek güzeli görmeye geldiler.”</blockquote>
+        <div class="micro-note">Botanik raporu: Çiçek, Hatice’nin yanında güzellik yarışına katıldığı için pişman.</div>
+        <button class="primary next" type="button">2027 gazetesini oku</button>
+      </div>
+    </section>
+
+    <section class="scene" data-scene="10">
+      <div class="panel newspaper-panel">
+        <p class="kicker">SON KAYIT · 17 TEMMUZ 2027</p>
+        <article class="newspaper">
+          <header><span>Gelecek Postası</span><small>Doğruluk, sevgi ve biraz Enes taraflı yayıncılık</small></header>
+          <div class="paper-date">17 TEMMUZ 2027 · ÖZEL SAYI</div>
+          <h2>ENES HAKLI ÇIKTI!</h2>
+          <h3>“Hatice hayatımın kadını” iddiası bağımsız kalp kurulu tarafından doğrulandı</h3>
+          <div class="paper-grid">
+            <p><b>İNEGÖL —</b> Uzun süredir “Bu kadın benim geleceğim” açıklamaları yapan Enes’in iddiası kesinleşti. Uzmanlar, Hatice’nin gülüşünün Enes’in sıkıcı günlerinin sonunu getirdiğini ve evin genel mutluluk seviyesini yüzde 847 artırdığını bildirdi.</p>
+            <p>Çiftin gelecekte aynı evde yaşadığı, Hatice’nin tıp yolunda başarıyla ilerlediği ve evin sarışın, yeşil gözlü minik sakinlerce ele geçirildiği öğrenildi. Enes konuya ilişkin “Ben zaten söylemiştim” açıklamasını yaptı.</p>
+          </div>
+          <aside>SON DAKİKA: Evde son sözü kimin söylediği tartışması başlamadan Hatice kazandı.</aside>
+        </article>
+        <div class="final-message">
+          <h2>Gelecek bağlantısı tamamlandı.</h2>
+          <p>Bunların hiçbiri bugün gerçek değil belki. Ama ben seni her yarınımda aynı netlikle görüyorum, güzel kadınım.</p>
+          <strong>— Gelecekte de seni çok seven adamın, Enes</strong>
+        </div>
+        <button class="primary" id="replayBtn" type="button">Geleceği baştan izle ↻</button>
+      </div>
+    </section>
+
+    <button class="bored-button" id="boredButton" type="button">
+      <span>♥</span><b>Canım sıkıldı</b><small>Enes’e acil ilgi bildirimi gönder</small>
+    </button>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal" id="boredModal" aria-hidden="true">
+      <div class="modal-card">
+        <button class="modal-close" id="modalClose" type="button" aria-label="Kapat">×</button>
+        <div class="pulse-heart">♥</div>
+        <h3>Enes’e sinyal gönderilsin mi?</h3>
+        <p>Telefonuna “Hatice’nin canı sıkıldı, acil ilgi gerekiyor” bildirimi gidecek.</p>
+        <button class="primary" id="sendSignal" type="button">Evet, adamımı çağır</button>
+      </div>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
