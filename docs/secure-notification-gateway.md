@@ -21,25 +21,37 @@ Geçit:
 - ntfy hatasını başarı gibi göstermeyip `502` döndürür,
 - eksik yapılandırmada güvenli biçimde `503` döndürür.
 
-## İstemci entegrasyonu
+## İstemci modülü
 
-Geçit deploy edildikten sonra istemci aşağıdaki biçimde çağırılmalıdır:
+`notification-client.js`, tarayıcı kodunun doğrudan `ntfy` adresine bağlanmadan geçidi çağırması için tek bir doğrulanmış API sağlar:
 
 ```js
-await fetch('https://bildirim-gecidi.example.com/notify', {
-  method: 'POST',
-  headers: {
-    'content-type': 'application/json',
-    'x-notification-key': '<public-client-key>'
-  },
-  body: JSON.stringify({
-    event: 'attention-request',
-    message: 'Hatice seni çağırıyor ♥'
-  })
+import { sendAttentionRequest } from './notification-client.js';
+
+await sendAttentionRequest({
+  endpoint: 'https://bildirim-gecidi.example.com/notify',
+  clientKey: '<public-client-key>'
 });
 ```
 
-`NOTIFICATION_KEY` tek başına sır sayılmaz; asıl ntfy token ve topic mutlaka sunucu tarafında kalmalıdır. Production ortamında buna ek olarak platform seviyesinde rate-limit uygulanmalıdır.
+Modül:
+
+- yalnızca HTTPS endpoint kabul eder,
+- eksik yapılandırmada ağ isteği yapmadan durur,
+- `attention-request` payload'ını standartlaştırır,
+- gateway hatasını başarılı gibi göstermez.
+
+`clientKey` tarayıcıda bulunduğu için gizli kabul edilmemelidir. Asıl güvenlik sınırı origin kontrolü, rate-limit ve sunucu tarafında tutulan `NTFY_TOKEN` ile `NTFY_TOPIC` bilgileridir.
+
+## Mevcut siteye bağlama
+
+Gateway deploy edilmeden mevcut `script.js` içindeki doğrudan bildirim çağrısı kaldırılmamalıdır; aksi halde buton üretimde tamamen bozulur. Güvenli geçiş sırası şöyledir:
+
+1. Worker'ı deploy et ve ortam değişkenlerini tanımla.
+2. Endpoint'i tarayıcı yapılandırmasına ekle.
+3. `script.js` içinde `sendAttentionRequest` kullan.
+4. Public `NTFY_TOPIC` ve doğrudan `ntfy.sh` çağrısını kaynak koddan kaldır.
+5. Son kullanıcı akışını gerçek cihazdan doğrula.
 
 ## Test
 
@@ -47,4 +59,4 @@ await fetch('https://bildirim-gecidi.example.com/notify', {
 npm test
 ```
 
-Testler origin kontrolünü, anahtar doğrulamasını, payload sınırlarını, ntfy iletimini ve upstream hata davranışını doğrular.
+Testler origin kontrolünü, anahtar doğrulamasını, payload sınırlarını, ntfy iletimini, istemci yapılandırmasını ve upstream hata davranışını doğrular.
