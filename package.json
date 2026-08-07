@@ -1,0 +1,13 @@
+{
+  "name": "hatice-gelecekten-gelen-kargo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "worker:dev": "npx --yes wrangler@4 dev --config worker/wrangler.toml",
+    "worker:deploy": "npx --yes wrangler@4 deploy --config worker/wrangler.toml"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
