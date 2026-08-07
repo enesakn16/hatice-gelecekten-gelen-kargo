@@ -1,0 +1,8 @@
+name = "hatice-notification-gateway"
+main = "notification-gateway.js"
+compatibility_date = "2026-08-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://enesakn16.github.io"
+NTFY_BASE_URL = "https://ntfy.sh"
