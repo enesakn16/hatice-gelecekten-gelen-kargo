@@ -10,6 +10,32 @@ Bu proje statik olarak yayınlandığı için `ntfy` topic, token veya benzeri g
 - `NTFY_TOPIC`: Sunucu tarafında saklanan özel topic
 - `NTFY_TOKEN`: Topic'e yazma yetkisi olan token
 
+`worker/wrangler.toml` yalnızca herkese açık yapılandırmayı taşır. `NTFY_TOPIC`, `NTFY_TOKEN` ve `NOTIFICATION_KEY` repoya yazılmamalıdır.
+
+## Worker'ı deploy etme
+
+Cloudflare hesabında oturum açtıktan sonra gizli değerleri Worker secret olarak tanımla:
+
+```bash
+npx --yes wrangler@4 secret put NTFY_TOPIC --config worker/wrangler.toml
+npx --yes wrangler@4 secret put NTFY_TOKEN --config worker/wrangler.toml
+npx --yes wrangler@4 secret put NOTIFICATION_KEY --config worker/wrangler.toml
+```
+
+Yerelde Worker'ı çalıştırmak için:
+
+```bash
+npm run worker:dev
+```
+
+Deploy etmek için:
+
+```bash
+npm run worker:deploy
+```
+
+Deploy tamamlandığında Wrangler tarafından dönen HTTPS Worker adresini tarayıcı yapılandırmasındaki `endpoint` değeri olarak kullan. `ALLOWED_ORIGIN` değeri GitHub Pages origin'i ile eşleşmelidir; path eklenmemelidir.
+
 ## Güvenlik davranışı
 
 Geçit:
@@ -47,11 +73,12 @@ Modül:
 
 Gateway deploy edilmeden mevcut `script.js` içindeki doğrudan bildirim çağrısı kaldırılmamalıdır; aksi halde buton üretimde tamamen bozulur. Güvenli geçiş sırası şöyledir:
 
-1. Worker'ı deploy et ve ortam değişkenlerini tanımla.
-2. Endpoint'i tarayıcı yapılandırmasına ekle.
-3. `script.js` içinde `sendAttentionRequest` kullan.
-4. Public `NTFY_TOPIC` ve doğrudan `ntfy.sh` çağrısını kaynak koddan kaldır.
-5. Son kullanıcı akışını gerçek cihazdan doğrula.
+1. Worker secret'larını tanımla.
+2. `npm run worker:deploy` ile Worker'ı deploy et.
+3. Endpoint'i tarayıcı yapılandırmasına ekle.
+4. `script.js` içinde `sendAttentionRequest` kullan.
+5. Public `NTFY_TOPIC` ve doğrudan `ntfy.sh` çağrısını kaynak koddan kaldır.
+6. Son kullanıcı akışını gerçek cihazdan doğrula.
 
 ## Test
 
@@ -59,4 +86,4 @@ Gateway deploy edilmeden mevcut `script.js` içindeki doğrudan bildirim çağr�
 npm test
 ```
 
-Testler origin kontrolünü, anahtar doğrulamasını, payload sınırlarını, ntfy iletimini, istemci yapılandırmasını ve upstream hata davranışını doğrular.
+Testler origin kontrolünü, anahtar doğrulamasını, payload sınırlarını, ntfy iletimini, istemci yapılandırmasını, deployment config'in gizli değer içermediğini ve upstream hata davranışını doğrular.
